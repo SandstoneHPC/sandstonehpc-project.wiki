@@ -65,3 +65,34 @@ _Default:_
 ```
 
 A tuple that defines the highest navigable directories for the filetree and _Filebrowser_ app. Each entry must resolve to a string. The roots defined here may optionally use available UNIX environment variables, which will be expanded during startup. For example, `/$PWD/` will add the current working directory as an available volume.
+
+`LOGIN_HANDLER`
+_Default: `sandstone.lib.handlers.pam_auth.PAMLoginHandler`_
+
+The dotted module path of the Tornado handler that will be used to authenticate a user session.
+
+`LOGOUT_HANDLER`
+_Default: `sandstone.lib.handlers.logout.LogoutHandler`_
+
+The dotted module path of the Tornado handler that will be used to end a user session, and perform any necessary cleanup or redirects.
+
+`URL_PREFIX`
+_Default: `''`_
+
+The base URL Sandstone will use, ex. `'/hub/user`. **The prefix must not have a trailing slash.**
+
+
+`DATABASE`
+_Default: `os.path.join('$HOME','.sandstone','sandstone.db')`_
+
+The absolute filepath of the SQLite3 database. The database will only be created at this path if an app tries to access it.
+
+`WEB_TERMINAL_SHELL_CMD`
+_Default: `['bash']`_
+
+The command list to be executed when a web terminal is started.
+
+`WEB_TERMINAL_EXTRA_ENV`
+_Default: `{}`_
+
+A dictionary containing _additional_ environment variables that should be set on web terminal session once it starts.
