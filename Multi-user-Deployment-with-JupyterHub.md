@@ -31,3 +31,36 @@ If you have deployed JupyterHub over SSL using a self-signed certificate, then y
 ```python
 VERIFY_JH_CERT = False
 ```
+
+## sandstone-spawner
+JupyterHub Spawner class for starting Sandstone HPC user instances
+
+#### Installation
+
+Clone [sandstone-spawner](https://github.com/SandstoneHPC/sandstone-spawner), and then install the module with
+```
+python setup.py install
+```
+
+Set the `SANDSTONE_SETTINGS` environment variable to the absolute path of your Sandstone settings file, and then set the `SANDSTONE_APP_PATH` environment variable to the absolute path of the `sandstone-jupyterhub` executable. This executable is provided by `sandstone-jupyterhub-login`.
+```
+export SANDSTONE_APP_PATH=/path/to/sandstone-jupyterhub
+```
+
+#### JupyterHub Config
+Modify your JupyterHub config file to set the default spawner as `SandstoneSpawner`.
+```python
+c.JupyterHub.spawner_class = 'sandstone_spawner.spawner.SandstoneSpawner'
+```
+
+#### Spawn Jupyter Notebooks and Sandstone
+If you would like JupyterHub to be able to spawn Sandstone as well as Jupyter Notebooks, configure the _ProfilesSpawner_ to wrap the _SandstoneSpawner_:
+```python
+c.JupyterHub.spawner_class = 'wrapspawner.ProfilesSpawner'
+c.Spawner.http_timeout = 120
+
+c.ProfilesSpawner.profiles = [
+    ('Sandstone HPC', 'sandstone','sandstone_spawner.spawner.SandstoneSpawner', {}),
+    ("Jupyter Notebook", 'local', 'jupyterhub.spawner.LocalProcessSpawner', {'ip':'0.0.0.0'}),
+]
+```
