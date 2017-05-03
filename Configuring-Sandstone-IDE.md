@@ -87,6 +87,8 @@ _Default: `os.path.join('$HOME','.sandstone','sandstone.db')`_
 
 The absolute filepath of the SQLite3 database. The database will only be created at this path if an app tries to access it.
 
+### Web Terminal settings
+
 `WEB_TERMINAL_SHELL_CMD`
 _Default: `['bash']`_
 
