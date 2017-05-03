@@ -54,7 +54,7 @@ _Default:_
 
 A tuple to declare which apps should be loaded when Sandstone starts up. Each app must be defined as a string, and represent a valid Python module.
 
-`FILESYSTEM_ROOT_DIRECTORIES`
+`VOLUMES`
 _Default:_
 
 ```python
@@ -64,4 +64,4 @@ _Default:_
 )
 ```
 
-A tuple that defines the highest navigable directories for the filetree and _Filebrowser_ app. Each entry must resolve to a string. The roots defined here may optionally use available UNIX environment variables, which will be expanded during startup. For example, `/$PWD/` will add the current working directory as a filesystem root.
+A tuple that defines the highest navigable directories for the filetree and _Filebrowser_ app. Each entry must resolve to a string. The roots defined here may optionally use available UNIX environment variables, which will be expanded during startup. For example, `/$PWD/` will add the current working directory as an available volume.
