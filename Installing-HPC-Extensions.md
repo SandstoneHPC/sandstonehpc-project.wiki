@@ -3,7 +3,7 @@
 There are currently two HPC extensions for Sandstone IDE:
 
 * **Slurm Assist** [(github)](https://github.com/SandstoneHPC/sandstone-slurm-assist) - An intuitive, descriptive app that provides a visual method for scheduling jobs with Slurm.
-* **NBTerm** [(github)](https://github.com/SandstoneHPC/sandstone-nb-term) - A web terminal, with a Jupyter/BASH notebook integration for delivering interactive documentation to users.
+* **NBTerm** [(github)](https://github.com/SandstoneHPC/sandstone-nb-term) - A web terminal, with a Jupyter/BASH notebook integration for delivering interactive documentation to users. _This module only works with Sandstone IDE v0.12.x_.
 
 Each of these extensions, or apps, are just python modules that are imported by Sandstone IDE during startup if they are declared in the `INSTALLED_APPS` [setting](https://github.com/SandstoneHPC/sandstonehpc-project/wiki/Configuring-Sandstone-IDE#available-settings). This means that Sandstone IDE must first be installed, and in the same Python environment as the apps you wish to add.
 
@@ -40,7 +40,7 @@ INSTALLED_APPS = (
 
 For documentation on how to configure Slurm Assist for your site, read about [configuring Slurm Assist](https://github.com/SandstoneHPC/sandstonehpc-project/wiki/Configuring-Slurm-Assist).
 
-### Installing NBTerm
+### Installing NBTerm (Sandstone IDE v0.12.x only)
 
 Clone NBTerm and navigate to the module directory:
 
