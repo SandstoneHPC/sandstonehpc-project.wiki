@@ -42,19 +42,24 @@ VERIFY_JH_CERT = False
 ## sandstone-spawner
 JupyterHub Spawner class for starting Sandstone HPC user instances
 
-#### Installation
+#### Install via Pip
+To install using Pip
+```
+pip install sandstone-spawner
+```
 
+#### Install from Source
 Clone [sandstone-spawner](https://github.com/SandstoneHPC/sandstone-spawner), and then install the module with
 ```
 python setup.py install
 ```
 
+#### Configuration
 Set the `SANDSTONE_SETTINGS` environment variable to the absolute path of your Sandstone settings file, and then set the `SANDSTONE_APP_PATH` environment variable to the absolute path of the `sandstone-jupyterhub` executable. This executable is provided by `sandstone-jupyterhub-login`.
 ```
 export SANDSTONE_APP_PATH=/path/to/sandstone-jupyterhub
 ```
 
-#### JupyterHub Config
 Modify your JupyterHub config file to set the default spawner as `SandstoneSpawner`.
 ```python
 c.JupyterHub.spawner_class = 'sandstone_spawner.spawner.SandstoneSpawner'
