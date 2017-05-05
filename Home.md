@@ -1,5 +1,11 @@
 # Quickstart
 
+### Install Via Pip
+To install Sandstone IDE:
+```
+pip install sandstone
+```
+
 ### Install From Source
 To install Sandstone IDE, first clone the repository and enter the project directory:
 
