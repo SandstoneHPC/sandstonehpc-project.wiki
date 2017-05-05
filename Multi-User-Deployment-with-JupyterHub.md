@@ -5,6 +5,12 @@ Sandstone HPC can be deployed on a multi-user system using JupyterHub as a serve
 
 ## sandstone-jupyterhub-login
 
+#### Installing via Pip
+To install using Pip
+```
+pip install sandstone-jupyterhub-login
+```
+
 #### Installing
 Clone [sandstone-jupyterhub-login](https://github.com/SandstoneHPC/sandstone-jupyterhub-login), and then install the Python module to your Sandstone IDE environment
 ```
