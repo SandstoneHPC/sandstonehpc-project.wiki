@@ -11,7 +11,7 @@ To install using Pip
 pip install sandstone-jupyterhub-login
 ```
 
-#### Installing
+#### Installing from Source
 Clone [sandstone-jupyterhub-login](https://github.com/SandstoneHPC/sandstone-jupyterhub-login), and then install the Python module to your Sandstone IDE environment
 ```
 python setup.py install
