@@ -17,6 +17,7 @@ Clone [sandstone-jupyterhub-login](https://github.com/SandstoneHPC/sandstone-jup
 python setup.py install
 ```
 
+#### Configuring
 Then modify your Sandstone IDE configuration to use the Sandstone JupyterHub Login and Logout handlers, and to pull the URL prefix from the environment.
 ```python
 import os
