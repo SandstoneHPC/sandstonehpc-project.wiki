@@ -7,7 +7,13 @@ There are currently two HPC extensions for Sandstone IDE:
 
 Each of these extensions, or apps, are just python modules that are imported by Sandstone IDE during startup if they are declared in the `INSTALLED_APPS` [setting](https://github.com/SandstoneHPC/sandstonehpc-project/wiki/Configuring-Sandstone-IDE#available-settings). This means that Sandstone IDE must first be installed, and in the same Python environment as the apps you wish to add.
 
-### Installing Slurm Assist
+### Installing Slurm Assist Via Pip
+To install Slurm Assist via Pip
+```
+pip install sandstone-slurm-assist
+```
+
+### Installing Slurm Assist From Source
 
 Clone Slurm Assist and navigate to the module directory:
 
@@ -29,6 +35,7 @@ cd ..
 python setup.py install
 ```
 
+### Add Module to Installed Apps
 Now, add `'sandstone_slurm'` to the `INSTALLED_APPS` settings tuple in your `sandstone_settings.py` file. [Settings Documentation](https://github.com/SandstoneHPC/sandstonehpc-project/wiki/Configuring-Sandstone-IDE#available-settings).
 
 ```
