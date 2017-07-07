@@ -1,5 +1,9 @@
 # Quickstart
 
+### Requirements
+* Linux/UNIX
+* Python 2.7+ _(Python 3 is currently unsupported)_
+
 ### Install Via Pip
 To install Sandstone IDE:
 ```
