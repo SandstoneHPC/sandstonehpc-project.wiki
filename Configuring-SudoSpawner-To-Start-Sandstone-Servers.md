@@ -30,6 +30,8 @@ cp <path_to_jupyterhub_venv>/bin/sudospawner .
 ln -s <path_to_sandstone_venv>/bin/sandstone-jupyterhub sudospawner-singleuser
 ```
 
+Don't forget to add a sudoers rule for the copied `sudospawner` script, as well as the original.
+
 **Note:** If you do not wish to spawn both Sandstone and Notebook servers behind JupyterHub, you can skip making an alternative executables directory and instead just symlink the `sandstone-jupyterhub` script in your virtualenv `bin/` directory.
 
 ## Configure JupyterHub
