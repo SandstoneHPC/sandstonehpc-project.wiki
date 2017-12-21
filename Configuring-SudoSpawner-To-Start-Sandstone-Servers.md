@@ -4,6 +4,12 @@ It is possible to configure ProfileSpawner and SudoSpawner to start Sandstone an
 ## Install sandstone-jupyterhub-login
 Start by [installing the `sandstone-jupyterhub-login`](https://github.com/SandstoneHPC/sandstonehpc-project/wiki/Multi-User-Deployment-with-JupyterHub#sandstone-jupyterhub-login) in your Sandstone HPC python environment.
 
+## Install ProfilesSpawner
+Install wrapspawner.ProfilesSpawner to your JupyterHub python environment if you wish to spawn both Sandstone and Notebook servers:
+```
+pip install wrapspawner
+```
+
 ## Install SudoSpawner
 Next install SudoSpawner into your JupyterHub python environment. This approach has only been verified on `sudospawner==0.5.1` so you must be specific when installing the module.
 ```
@@ -22,4 +28,21 @@ mkdir $SUDOSTONE_SCRIPTS
 cd $SUDOSTONE_SCRIPTS
 cp <path_to_jupyterhub_venv>/bin/sudospawner .
 ln -s <path_to_sandstone_venv>/bin/sandstone-jupyterhub sudospawner-singleuser
+```
+
+**Note:** If you do not wish to spawn both Sandstone and Notebook servers behind JupyterHub, you can skip making an alternative executables directory and instead just symlink the `sandstone-jupyterhub` script in your virtualenv `bin/` directory.
+
+## Configure JupyterHub
+Modify your JupyterHub config as follows:
+```python
+c.JupyterHub.spawner_class = 'wrapspawner.ProfilesSpawner'
+c.ProfilesSpawner.profiles = [
+    ('Jupyter Notebook', 'local', 'sudospawner.SudoSpawner', {}),
+    ('Sandstone HPC', 'sandstone','sudospawner.SudoSpawner', {
+        'sudospawner_path': '<absolute_path_to_new_executables_directory>/sudospawner',
+        'environment': {'SANDSTONE_SETTINGS':'<absolute_path_to>/sandstone_settings.py'}
+    }),
+]
+c.SudoSpawner.debug_mediator = True
+c.JupyterHub.log_level = 10
 ```
