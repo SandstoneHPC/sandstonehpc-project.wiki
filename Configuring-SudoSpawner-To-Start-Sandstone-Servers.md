@@ -39,8 +39,8 @@ c.JupyterHub.spawner_class = 'wrapspawner.ProfilesSpawner'
 c.ProfilesSpawner.profiles = [
     ('Jupyter Notebook', 'local', 'sudospawner.SudoSpawner', {}),
     ('Sandstone HPC', 'sandstone','sudospawner.SudoSpawner', {
-        'sudospawner_path': '<absolute_path_to_new_executables_directory>/sudospawner',
-        'environment': {'SANDSTONE_SETTINGS':'<absolute_path_to>/sandstone_settings.py'}
+        'sudospawner_path': '<abspath_to_new_executables_dir>/sudospawner',
+        'environment': {'SANDSTONE_SETTINGS':'<abspath_to>/sandstone_settings.py'}
     }),
 ]
 c.SudoSpawner.debug_mediator = True
